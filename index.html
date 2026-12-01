@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="בעקבות האור – פעילות מדעית אינטראקטיבית לחנוכה לחטיבת הביניים">
+<title>בעקבות האור | מסע מדעי לחנוכה</title>
+<style>
+:root{
+ --bg:#07111f;--panel:#101f33;--panel2:#142943;--ink:#f4f7fb;--muted:#b7c5d8;
+ --gold:#ffd36a;--cyan:#65e2f2;--pink:#ff83b5;--green:#83e0ad;--line:#29425f;
+ --shadow:0 18px 50px #0006;--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#19385b 0,transparent 38%),radial-gradient(ellipse at 10% 40%,#17254a 0,transparent 32%),var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65}
+button,input{font:inherit}
+a{color:var(--cyan)}
+.topbar{position:sticky;top:0;z-index:20;background:#07111feF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1120px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:900;letter-spacing:.2px;color:var(--gold);white-space:nowrap}
+.progress-wrap{flex:1;min-width:80px}
+.progress-label{font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between}
+.progress{height:7px;background:#26384f;border-radius:20px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .3s}
+.navlinks{display:flex;gap:6px;overflow:auto;max-width:55%;scrollbar-width:thin}
+.navlinks a{font-size:.78rem;color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.navlinks a:hover{background:#203955;color:white}
+main{max-width:1120px;margin:auto;padding:26px 20px 70px}
+.hero{min-height:440px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:36px 0 50px}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.04;margin:12px 0;color:white}
+h1 span{color:var(--gold);text-shadow:0 0 32px #ffd36a66}
+.lead{font-size:1.16rem;color:#d4dfec;max-width:600px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;cursor:pointer;background:var(--gold);color:#182338;box-shadow:0 7px 22px #0003;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn.secondary{background:#203955;color:var(--ink);border:1px solid #3b5878;box-shadow:none}
+.hero-art{position:relative;min-height:330px;display:grid;place-items:center;overflow:hidden;border-radius:30px;background:radial-gradient(circle at 50% 65%,#ffd36a20,transparent 42%),linear-gradient(145deg,#132b48,#091524);border:1px solid #35506e;box-shadow:var(--shadow)}
+.menorah{position:relative;width:270px;height:245px}
+.menorah svg{width:100%;height:100%;overflow:visible}
+.glow{filter:drop-shadow(0 0 10px #ffcf65) drop-shadow(0 0 24px #ff9e3d)}
+.hero-caption{position:absolute;bottom:18px;color:#cbd8e7;font-size:.9rem}
+.section{scroll-margin-top:82px;margin:24px 0 34px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#102139ee,#0b1929ee);box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.num{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#1b3856;color:var(--gold);font-weight:900}
+h2{margin:0;font-size:clamp(1.45rem,3vw,2rem)}
+.sub{color:var(--muted);margin:4px 0 0}
+.time{margin-right:auto;white-space:nowrap;border:1px solid #45617d;border-radius:30px;padding:4px 10px;color:var(--cyan);font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#142943;border:1px solid #2c4968;border-radius:18px;padding:18px}
+.card h3{margin:0 0 8px;color:var(--gold);font-size:1.12rem}
+.note{border-right:4px solid var(--cyan);background:#102b3d;padding:12px 15px;border-radius:10px;color:#e1edf7;margin:14px 0}
+.question{background:#1b2e48;border:1px dashed #58718d;padding:14px 16px;border-radius:14px;margin:14px 0}
+.question strong{color:var(--gold)}
+.muted{color:var(--muted)}
+.visual{background:#071522;border:1px solid #29425f;border-radius:16px;padding:14px;min-height:190px;display:grid;place-items:center;overflow:hidden}
+.visual svg{width:100%;height:auto;max-height:260px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.choice-row{display:flex;flex-wrap:wrap;gap:9px}
+.choice{background:#1a3552;color:var(--ink);border:1px solid #45617d;border-radius:12px;padding:9px 13px;cursor:pointer}
+.choice:hover,.choice.active{border-color:var(--gold);background:#314663}
+.feedback{min-height:30px;color:var(--green);font-weight:700;margin-top:10px}
+.feedback.bad{color:#ffadad}
+.tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{padding:14px 10px;text-align:center;background:#19324e;border:1px solid #385674;border-radius:15px;cursor:pointer;transition:.2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.tile .emoji{font-size:2rem;display:block}
+.tile small{color:var(--muted)}
+.slider-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--gold);flex:1;min-width:130px}
+.ray-label{font-size:.88rem;fill:#fff}
+.prism-box{position:relative}
+.color-result{height:95px;border-radius:14px;border:1px solid #ffffff55;margin-top:10px;display:grid;place-items:center;color:#111;font-weight:900;text-shadow:0 1px 2px #fff8}
+.mini-spectrum{display:flex;height:24px;border-radius:20px;overflow:hidden;margin:12px 0}
+.mini-spectrum span{flex:1}
+.spectrum-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.spectrum-buttons button{border:0;border-radius:9px;padding:8px 11px;color:#081321;font-weight:800;cursor:pointer}
+.spectrum-info{min-height:64px;margin-top:12px;padding:12px;background:#10243a;border-radius:12px;color:#dce8f4}
+.flame-scene{height:220px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 80%,#ff9a2b20,transparent 35%),#081522;border-radius:16px;position:relative;overflow:hidden}
+.candle{position:relative;width:52px;height:112px;background:linear-gradient(90deg,#b7a27b,#fff0c7 48%,#a58c68);border-radius:7px 7px 3px 3px;top:38px;box-shadow:0 0 22px #ffc85a22}
+.wick{position:absolute;top:-12px;left:24px;width:4px;height:17px;background:#30251e}
+.flame{position:absolute;left:10px;top:-72px;width:32px;height:67px;background:radial-gradient(ellipse at 50% 72%,#fff8bf 0 15%,#ffe26c 28%,#ff9a32 58%,#f04b19 78%,transparent 80%);border-radius:55% 45% 55% 45%;transform:rotate(4deg);filter:drop-shadow(0 0 14px #ff9e32);animation:flicker 1.4s infinite alternate}
+@keyframes flicker{from{transform:rotate(-4deg) scale(.96)}to{transform:rotate(5deg) scale(1.04)}}
+.hotspots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hotspots button{background:#213b57;color:white;border:1px solid #52708c;border-radius:20px;padding:8px 13px;cursor:pointer}
+.quiz-q{padding:17px;background:#142943;border:1px solid #34516e;border-radius:16px;margin:12px 0}
+.quiz-q p{font-weight:800;margin:0 0 10px}
+.quiz-q label{display:block;padding:7px 10px;border-radius:9px;cursor:pointer}
+.quiz-q label:hover{background:#203b59}
+.quiz-q input{accent-color:var(--gold);margin-left:8px}
+.result-box{padding:18px;border-radius:16px;background:#102d3c;border:1px solid #39705f;margin-top:15px;display:none}
+.footer{text-align:center;color:#9fb0c4;padding:30px 10px 0;font-size:.9rem}
+.footer strong{color:#e9eef5}
+.source-list li{margin:8px 0}
+.small{font-size:.88rem}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding-top:20px}.hero-art{min-height:280px}
+ .grid{grid-template-columns:1fr}.tile-grid{grid-template-columns:repeat(2,1fr)}
+ .navlinks{display:none}.section{padding:19px}.time{font-size:.75rem}
+ .topinner{padding:9px 13px}main{padding:15px 12px 45px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="topinner">
+  <div class="brand">✦ בעקבות האור</div>
+  <div class="progress-wrap"><div class="progress-label"><span>המסע שלך</span><span id="progressText">0 מתוך 8 תחנות</span></div><div class="progress"><span id="progressBar"></span></div></div>
+  <nav class="navlinks"><a href="#start">פתיחה</a><a href="#s1">מקורות אור</a><a href="#s2">איך רואים?</a><a href="#s3">חומרים</a><a href="#s4">צבעים</a><a href="#s5">שבירה</a><a href="#s6">ספקטרום</a><a href="#s7">נר</a><a href="#quiz">חידון</a></nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="start">
+ <div>
+  <div class="eyebrow">פעילות מדעית לחנוכה · כיתות ז׳–ט׳ · כ־30 דקות</div>
+  <h1>בעקבות <span>האור</span></h1>
+  <p class="lead">מה גורם לנו לראות? איך אור לבן הופך לקשת צבעים? האם מראה מייצרת אור? ומה באמת מתרחש בלהבת הנר?</p>
+  <p class="muted">צאו למסע בין תופעות האור – התבוננו, נסו, חשבו ובדקו את הרעיונות שלכם.</p>
+  <div class="hero-actions"><button class="btn" onclick="document.querySelector('#s1').scrollIntoView()">מתחילים את המסע ←</button><button class="btn secondary" onclick="document.querySelector('#quiz').scrollIntoView()">קפיצה לחידון</button></div>
+ </div>
+ <div class="hero-art">
+  <div class="menorah">
+   <svg viewBox="0 0 300 250" role="img" aria-label="איור חנוכייה מוארת">
+    <defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset=".5" stop-color="#d99b36"/><stop offset="1" stop-color="#8e5c20"/></linearGradient></defs>
+    <g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
+     <path d="M150 207V155 M150 170 C150 130 42 155 42 93 M150 170 C150 130 78 155 78 93 M150 170 C150 130 114 155 114 93 M150 170 C150 130 150 155 150 93 M150 170 C150 130 186 155 186 93 M150 170 C150 130 222 155 222 93 M150 170 C150 130 258 155 258 93"/>
+     <path d="M100 210H200 M118 224H182"/>
+    </g>
+    <g fill="url(#gold)"><rect x="31" y="91" width="22" height="8" rx="3"/><rect x="67" y="91" width="22" height="8" rx="3"/><rect x="103" y="91" width="22" height="8" rx="3"/><rect x="139" y="91" width="22" height="8" rx="3"/><rect x="175" y="91" width="22" height="8" rx="3"/><rect x="211" y="91" width="22" height="8" rx="3"/><rect x="247" y="91" width="22" height="8" rx="3"/></g>
+    <g class="glow">
+     <g fill="#ffb43b"><path d="M42 85 Q24 57 42 34 Q61 58 42 85Z"/><path d="M78 85 Q60 57 78 34 Q97 58 78 85Z"/><path d="M114 85 Q96 57 114 34 Q133 58 114 85Z"/><path d="M150 85 Q132 57 150 34 Q169 58 150 85Z"/><path d="M186 85 Q168 57 186 34 Q205 58 186 85Z"/><path d="M222 85 Q204 57 222 34 Q241 58 222 85Z"/><path d="M258 85 Q240 57 258 34 Q277 58 258 85Z"/></g>
+     <g fill="#fff4bb"><ellipse cx="42" cy="66" rx="5" ry="12"/><ellipse cx="78" cy="66" rx="5" ry="12"/><ellipse cx="114" cy="66" rx="5" ry="12"/><ellipse cx="150" cy="66" rx="5" ry="12"/><ellipse cx="186" cy="66" rx="5" ry="12"/><ellipse cx="222" cy="66" rx="5" ry="12"/><ellipse cx="258" cy="66" rx="5" ry="12"/></g>
+    </g>
+   </svg>
+  </div>
+  <div class="hero-caption">האור של החג – והמדע שמאחוריו</div>
+ </div>
+</section>
+
+<section class="section" id="s1" data-station="1">
+ <div class="section-head"><div class="num">01</div><div><h2>מי מאיר ומי רק מחזיר אור?</h2><p class="sub">מקור אור פולט אור בעצמו. גוף אחר נראה לנו כאשר אור מגיע ממנו לעינינו.</p></div><span class="time">כ־4 דקות</span></div>
+ <div class="grid">
+  <div class="card"><h3>מקורות אור</h3><p>השמש, כוכבים, להבת נר ונורת LED פולטים אור. הם יכולים להאיר עצמים אחרים וגם להגיע ישירות לעינינו.</p><div class="note">מקור אור = גוף שפולט אור נראה בעצמו.</div></div>
+  <div class="card"><h3>גופים שאינם מקורות אור</h3><p>הירח, ספר, קיר וכדור אינם מאירים מעצמם. אנו רואים אותם מפני שהם מחזירים לעינינו חלק מהאור שפוגע בהם.</p><div class="note">הירח אינו מייצר את אורו – הוא מחזיר אור מהשמש.</div></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>בדקו את עצמכם: מקור אור או מחזיר אור?</h3>
+  <p class="muted small">בחרו בכל פעם פריט ונסו לסווג אותו.</p>
+  <div class="tile-grid" id="classifyTiles">
+   <button class="tile" onclick="classify(this,'sun')"><span class="emoji">☀️</span>השמש</button>
+   <button class="tile" onclick="classify(this,'moon')"><span class="emoji">🌙</span>הירח</button>
+   <button class="tile" onclick="classify(this,'candle')"><span class="emoji">🕯️</span>נר דולק</button>
+   <button class="tile" onclick="classify(this,'mirror')"><span class="emoji">🪞</span>מראה</button>
+   <button class="tile" onclick="classify(this,'star')"><span class="emoji">⭐</span>כוכב</button>
+   <button class="tile" onclick="classify(this,'book')"><span class="emoji">📘</span>ספר</button>
+   <button class="tile" onclick="classify(this,'led')"><span class="emoji">💡</span>נורת LED דולקת</button>
+   <button class="tile" onclick="classify(this,'planet')"><span class="emoji">🪐</span>כוכב לכת</button>
+  </div>
+  <div id="classifyFeedback" class="feedback" aria-live="polite">בחרו פריט כדי לקבל משוב.</div>
+ </div>
+ <div class="question"><strong>עוצרים וחושבים:</strong> האם נוכל לראות ספר בחדר חשוך לחלוטין, אם אין בו שום מקור אור? הסבירו.</div>
+</section>
+
+<section class="section" id="s2" data-station="2">
+ <div class="section-head"><div class="num">02</div><div><h2>איך אנחנו רואים?</h2><p class="sub">כדי לראות עצם, אור שמגיע ממנו צריך להיכנס לעין.</p></div><span class="time">כ־3 דקות</span></div>
+ <div class="grid">
+  <div class="visual">
+   <svg viewBox="0 0 520 230" role="img" aria-label="מסלול האור ממקור אור לעצם ולעין">
+    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#ffd36a"/></marker></defs>
+    <circle cx="65" cy="92" r="27" fill="#ffd36a" opacity=".95"/><g stroke="#ffd36a" stroke-width="3"><path d="M65 49V34 M65 135V150 M22 92H8 M108 92H123 M35 62L24 51 M95 122L106 133 M95 62L106 51 M35 122L24 133"/></g>
+    <path d="M95 92L230 92" stroke="#ffd36a" stroke-width="3" marker-end="url(#arr)"/>
+    <rect x="236" y="62" width="52" height="62" rx="7" fill="#4b91b8"/><path d="M245 72h34M245 84h34" stroke="#bde9ff" stroke-width="3"/>
+    <path d="M288 92L420 92" stroke="#65e2f2" stroke-width="3" marker-end="url(#arr)"/>
+    <path d="M438 62Q485 92 438 122Q405 92 438 62Z" fill="#d6e9f5" stroke="#65e2f2" stroke-width="3"/><circle cx="438" cy="92" r="10" fill="#142943"/>
+    <g fill="#fff" font-size="15" text-anchor="middle"><text x="65" y="190">מקור אור</text><text x="262" y="157">עצם</text><text x="438" y="157">עין</text></g>
+    <text x="158" y="77" fill="#ffd36a" font-size="12" text-anchor="middle">אור פוגע</text><text x="355" y="77" fill="#65e2f2" font-size="12" text-anchor="middle">אור מוחזר</text>
+   </svg>
+  </div>
+  <div class="card"><h3>מסלול הראייה</h3><ol><li>מקור אור פולט אור.</li><li>האור פוגע בעצם.</li><li>חלק מהאור מוחזר מהעצם.</li><li>האור המוחזר נכנס לעין.</li><li>המוח מעבד את המידע ואנו רואים את העצם.</li></ol></div>
+ </div>
+ <div class="note"><strong>שימו לב:</strong> כשמביטים בנר דולק, אור מהלהבה מגיע ישירות לעיניים. כשמביטים בחנוכייה כבויה, אנו רואים אור שמוחזר ממנה.</div>
+ <div class="question"><strong>שאלת חשיבה:</strong> בחדר חשוך לגמרי, העיניים שלנו תקינות והחפצים לא נעלמו. מה חסר כדי שנראה אותם?</div>
+</section>
+
+<section class="section" id="s3" data-station="3">
+ <div class="section-head"><div class="num">03</div><div><h2>מה קורה כשאור פוגע בחומר?</h2><p class="sub">אור יכול להיות מוחזר, להיבלע או לעבור דרך חומר.</p></div><span class="time">כ־4 דקות</span></div>
+ <div class="grid">
+  <div class="card"><h3>↩ החזרה</h3><p>האור פוגע במשטח וחוזר ממנו. במראה חלקה מתקבלת החזרה מסודרת, ולכן אפשר לראות בה דמות.</p></div>
+  <div class="card"><h3>⬇ בליעה</h3><p>החומר בולע חלק מאנרגיית האור. האנרגיה יכולה להפוך לחום ולצורות אנרגיה אחרות.</p></div>
+  <div class="card"><h3>⇢ העברה</h3><p>האור עובר דרך החומר. זכוכית שקופה מעבירה אור רב, אך גם מחזירה ובולעת מעט ממנו.</p></div>
+  <div class="card"><h3>לא תמיד רק תהליך אחד</h3><p>כאשר אור פוגע בזכוכית, חלק ממנו מוחזר, חלק עובר וחלק נבלע. הכמויות תלויות בחומר ובתנאים.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>משחק חיזוי: מה יקרה לאור?</h3>
+  <p class="muted small">בחרו חומר כדי לראות מה קורה בדרך כלל לאור הפוגע בו.</p>
+  <div class="choice-row">
+   <button class="choice" onclick="material('mirror')">מראה</button>
+   <button class="choice" onclick="material('glass')">זכוכית שקופה</button>
+   <button class="choice" onclick="material('black')">משטח שחור מט</button>
+   <button class="choice" onclick="material('paper')">נייר לבן</button>
+  </div>
+  <div id="materialResult" class="spectrum-info" aria-live="polite">בחרו חומר. זכרו: ברוב החומרים מתרחשים כמה תהליכים במקביל.</div>
+ </div>
+</section>
+
+<section class="section" id="s4" data-station="4">
+ <div class="section-head"><div class="num">04</div><div><h2>תעלומת הצבעים</h2><p class="sub">אור לבן מכיל מגוון אורכי גל. צבע של עצם תלוי באור שמאיר אותו ובאור שהוא מחזיר.</p></div><span class="time">כ־5 דקות</span></div>
+ <div class="grid">
+  <div class="card">
+   <h3>איך נוצרת קשת צבעים?</h3>
+   <div class="visual prism-box">
+    <svg viewBox="0 0 440 210" role="img" aria-label="אור לבן עובר במנסרה ומתפזר לצבעי הקשת">
+     <defs><linearGradient id="rainbow" x1="0" x2="1"><stop stop-color="#ed4141"/><stop offset=".18" stop-color="#ff9d38"/><stop offset=".35" stop-color="#ffe34e"/><stop offset=".52" stop-color="#5bd16d"/><stop offset=".7" stop-color="#45b9ee"/><stop offset=".85" stop-color="#5369e8"/><stop offset="1" stop-color="#a66be8"/></linearGradient></defs>
+     <path d="M20 102H164" stroke="white" stroke-width="7"/><path d="M164 36L230 170H98Z" fill="#a9e6ff" fill-opacity=".22" stroke="#9de7ff" stroke-width="3"/>
+     <path d="M164 102L410 30" stroke="#f16b55" stroke-width="4"/><path d="M164 102L410 53" stroke="#ffad4b" stroke-width="4"/><path d="M164 102L410 76" stroke="#ffe66c" stroke-width="4"/><path d="M164 102L410 99" stroke="#65d68b" stroke-width="4"/><path d="M164 102L410 122" stroke="#5ac7ec" stroke-width="4"/><path d="M164 102L410 145" stroke="#6879f0" stroke-width="4"/><path d="M164 102L410 168" stroke="#b27be8" stroke-width="4"/>
+     <text x="60" y="83" fill="white" font-size="13" text-anchor="middle">אור לבן</text><text x="150" y="194" fill="#bdefff" font-size="13" text-anchor="middle">מנסרה</text>
+    </svg>
+   </div>
+   <p>במעבר במנסרה, צבעים שונים נשברים בזוויות שונות. מתקבל ספקטרום רציף של צבעים – לא רק שבעה צבעים נפרדים.</p>
+  </div>
+  <div class="card">
+   <h3>למה עצם נראה אדום?</h3>
+   <p>עצם אדום מחזיר לעינינו יותר אור בתחום האדום ובולע חלק גדול מאורכי הגל האחרים. הצבע שאנו רואים תלוי גם בתאורה.</p>
+   <div class="question"><strong>נסו לנבא:</strong> איך תיראה חולצה אדומה באור כחול בלבד?</div>
+   <div class="choice-row"><button class="choice" onclick="colorAnswer('dark')">כהה מאוד</button><button class="choice" onclick="colorAnswer('red')">אדומה בוהקת</button><button class="choice" onclick="colorAnswer('white')">לבנה</button></div>
+   <div id="colorFeedback" class="feedback" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>מעבדת אור: ערבבו צבעי אור</h3>
+  <p class="muted small">שנו את עוצמת האור האדום, הירוק והכחול. שלושת צבעי האור האלה משמשים במסכים ליצירת מגוון צבעים.</p>
+  <div class="grid">
+   <div>
+    <div class="slider-line"><label for="red">אדום</label><input id="red" type="range" min="0" max="255" value="255" oninput="mixLight()"><output id="redVal">255</output></div>
+    <div class="slider-line"><label for="green">ירוק</label><input id="green" type="range" min="0" max="255" value="0" oninput="mixLight()"><output id="greenVal">0</output></div>
+    <div class="slider-line"><label for="blue">כחול</label><input id="blue" type="range" min="0" max="255" value="0" oninput="mixLight()"><output id="blueVal">0</output></div>
+    <button class="choice" onclick="presetRGB(255,255,255)">אור לבן</button> <button class="choice" onclick="presetRGB(255,0,255)">מג׳נטה</button> <button class="choice" onclick="presetRGB(0,0,0)">כיבוי</button>
+   </div>
+   <div id="colorResult" class="color-result" style="background:rgb(255,0,0)">האור המעורב</div>
+  </div>
+  <div class="note">זהו ערבוב חיבורי של אור (RGB), ולא ערבוב של צבעי גואש. כששלושת צבעי האור חזקים יחד מתקבל אור לבן.</div>
+ </div>
+ <div class="question"><strong>עוד תופעה:</strong> מדוע השמים כחולים? מולקולות באטמוספרה מפזרות אור כחול יותר מאור אדום. בשקיעה, האור הישיר עובר דרך מסלול ארוך יותר באטמוספרה ולכן נותר אדמדם יותר.</div>
+</section>
+
+<section class="section" id="s5" data-station="5">
+ <div class="section-head"><div class="num">05</div><div><h2>האור משנה כיוון – שבירה</h2><p class="sub">במעבר בין חומרים שקופים, מהירות האור משתנה ולעיתים קרובות גם כיוון התקדמותו.</p></div><span class="time">כ־4 דקות</span></div>
+ <div class="grid">
+  <div class="card">
+   <h3>נסו לשנות את זווית הפגיעה</h3>
+   <p class="small muted">הזיזו את המחוון וראו כיצד משתנה כיוון הקרן במעבר מאוויר למים. זהו איור סכמטי להמחשת העיקרון.</p>
+   <div class="visual">
+    <svg viewBox="0 0 440 250" id="refractionSvg" role="img" aria-label="קרן אור נשברת במעבר מאוויר למים">
+     <rect x="0" y="126" width="440" height="124" fill="#1676a0" opacity=".22"/>
+     <path d="M0 126H440" stroke="#8bdfff" stroke-width="2"/>
+     <path d="M220 10V240" stroke="#8ba1b8" stroke-dasharray="6 5"/>
+     <path id="incidentRay" d="M112 20L220 126" stroke="#ffd36a" stroke-width="4" fill="none"/>
+     <path id="refractedRay" d="M220 126L266 235" stroke="#65e2f2" stroke-width="4" fill="none"/>
+     <circle cx="220" cy="126" r="5" fill="white"/>
+     <text x="25" y="35" fill="white" font-size="14">אוויר</text><text x="25" y="155" fill="#9fe8ff" font-size="14">מים</text>
+     <text x="238" y="23" fill="#b7c5d8" font-size="12">אנך למשטח</text>
+    </svg>
+   </div>
+   <div class="slider-line"><label for="angle">זווית פגיעה</label><input id="angle" type="range" min="10" max="65" value="45" oninput="updateRefraction()"><output id="angleVal">45°</output></div>
+  </div>
+  <div class="card">
+   <h3>תופעה מוכרת</h3>
+   <div class="visual"><svg viewBox="0 0 360 190" role="img" aria-label="עיפרון נראה שבור בכוס מים"><path d="M85 38H275L258 170H102Z" fill="#8bdfff" fill-opacity=".15" stroke="#9bdff4" stroke-width="4"/><path d="M92 88H268" stroke="#65c9ed" stroke-width="3"/><path d="M170 15L170 88L220 170" stroke="#e8bd70" stroke-width="11" stroke-linecap="round"/><path d="M170 15L170 88L143 170" stroke="#f8e0a4" stroke-width="5" stroke-dasharray="5 4" opacity=".7"/></svg></div>
+   <p>עיפרון הטבול במים נראה כאילו הוא שבור או מוזז במקום שבו הוא נכנס למים. האור המגיע מהחלק השקוע נשבר במעבר מהמים לאוויר.</p>
+   <div class="note">אם האור פוגע במשטח בדיוק בניצב, כיוונו אינו משתנה – אף שמהירותו משתנה.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="s6" data-station="6">
+ <div class="section-head"><div class="num">06</div><div><h2>האור שאנחנו לא רואים</h2><p class="sub">האור הנראה הוא רק חלק קטן מהספקטרום האלקטרומגנטי.</p></div><span class="time">כ־3 דקות</span></div>
+ <div class="card">
+  <p>כל סוגי הקרינה האלקטרומגנטית נעים בריק במהירות האור. הם נבדלים זה מזה באורך הגל ובתדירות. ככל שהתדירות גבוהה יותר, האנרגיה של כל פוטון גבוהה יותר.</p>
+  <div class="mini-spectrum" aria-label="ספקטרום אלקטרומגנטי"><span style="background:#7651a8"></span><span style="background:#526be0"></span><span style="background:#5bc7ec"></span><span style="background:linear-gradient(90deg,#6ad36d,#ffe65c,#f39a3c,#e84c4c)"></span><span style="background:#b33d75"></span><span style="background:#e1a45a"></span><span style="background:#e5e9f0"></span></div>
+  <div class="spectrum-buttons">
+   <button style="background:#7651a8" onclick="spectrum('radio')">גלי רדיו</button>
+   <button style="background:#526be0;color:white" onclick="spectrum('micro')">מיקרוגל</button>
+   <button style="background:#b56a45" onclick="spectrum('infra')">אינפרה־אדום</button>
+   <button style="background:#65c96d" onclick="spectrum('visible')">אור נראה</button>
+   <button style="background:#a6a0e8" onclick="spectrum('uv')">אולטרה־סגול</button>
+   <button style="background:#d8e0eb" onclick="spectrum('xray')">רנטגן</button>
+   <button style="background:#f2f2f2" onclick="spectrum('gamma')">גמא</button>
+  </div>
+  <div id="spectrumInfo" class="spectrum-info" aria-live="polite">בחרו תחום בספקטרום כדי ללמוד עליו.</div>
+ </div>
+ <div class="question"><strong>חושבים:</strong> מצלמה תרמית יכולה להציג תמונה של גוף חם. האם היא מצלמת אור נראה? לא – היא מזהה קרינה בתחום האינפרה־אדום ומתרגמת אותה לתמונה.</div>
+</section>
+
+<section class="section" id="s7" data-station="7">
+ <div class="section-head"><div class="num">07</div><div><h2>סוד להבת נר החנוכה</h2><p class="sub">הלהבה מפיקה אור וחום בעקבות תהליך בעירה כימי.</p></div><span class="time">כ־3 דקות</span></div>
+ <div class="grid">
+  <div class="card">
+   <h3>התבוננו בלהבה</h3>
+   <div class="flame-scene"><div class="candle"><div class="wick"></div><div class="flame"></div></div></div>
+   <div class="hotspots">
+    <button onclick="flameInfo('wax')">השעווה</button><button onclick="flameInfo('wick')">הפתיל</button><button onclick="flameInfo('flame')">הלהבה</button><button onclick="flameInfo('oxygen')">החמצן</button>
+   </div>
+   <div id="flameInfo" class="spectrum-info">בחרו חלק בתהליך כדי לגלות מה תפקידו.</div>
+  </div>
+  <div class="card">
+   <h3>איך הנר בוער?</h3>
+   <ol><li>חום הלהבה ממיס את השעווה.</li><li>שעווה נוזלית עולה בפתיל בתהליך נימיות.</li><li>סמוך ללהבה השעווה מתאדה.</li><li>אדי השעווה מגיבים עם החמצן שבאוויר.</li><li>התגובה משחררת אנרגיה כחום וכאור.</li></ol>
+  </div>
+ </div>
+ <div class="note"><strong>מה מעניק ללהבה את צבעה?</strong> הצבע הצהוב־כתום האופייני נובע במידה רבה מחלקיקי פיח זעירים ולוהטים שפולטים אור. באזורי הלהבה הכחולים יותר מתרחשים תהליכי בעירה שונים.</div>
+ <div class="question"><strong>שאלת סיכום:</strong> האם הנר ממיר אנרגיה? איזו אנרגיה נאגרת בשעווה, ולאילו צורות אנרגיה היא מומרת בזמן הבעירה?</div>
+ <p class="muted small">בטיחות: אין לבצע ניסויים באש במסגרת הפעילות המקוונת. הדמיית הלהבה היא המחשה סכמטית ולא צילום של מבנה הלהבה.</p>
+</section>
+
+<section class="section" id="quiz" data-station="8">
+ <div class="section-head"><div class="num">08</div><div><h2>אתגר מסכם – האם פיצחתם את סודות האור?</h2><p class="sub">ענו על השאלות ובדקו את ההבנה שלכם. לכל תשובה יש הסבר.</p></div><span class="time">כ־4 דקות</span></div>
+ <form id="quizForm">
+  <div class="quiz-q"><p>1. מדוע אנו רואים את הירח?</p><label><input type="radio" name="q1" value="a"> הוא מפיק אור כמו השמש</label><label><input type="radio" name="q1" value="b"> הוא מחזיר אור מהשמש</label><label><input type="radio" name="q1" value="c"> הוא שקוף ומאיר מבפנים</label><div class="muted small" id="e1"></div></div>
+  <div class="quiz-q"><p>2. מה חייב לקרות כדי שנראה ספר?</p><label><input type="radio" name="q2" value="a"> אור שמוחזר מהספר יגיע לעינינו</label><label><input type="radio" name="q2" value="b"> הספר יפיק קול</label><label><input type="radio" name="q2" value="c"> הספר יהיה חם</label><div class="muted small" id="e2"></div></div>
+  <div class="quiz-q"><p>3. מה עשוי לקרות לאור שפוגע בזכוכית שקופה?</p><label><input type="radio" name="q3" value="a"> רק החזרה</label><label><input type="radio" name="q3" value="b"> רק בליעה</label><label><input type="radio" name="q3" value="c"> חלק מוחזר, חלק עובר וחלק נבלע</label><div class="muted small" id="e3"></div></div>
+  <div class="quiz-q"><p>4. מדוע חולצה אדומה נראית אדומה באור לבן?</p><label><input type="radio" name="q4" value="a"> היא מחזירה בעיקר אור בתחום האדום</label><label><input type="radio" name="q4" value="b"> היא מייצרת אור אדום</label><label><input type="radio" name="q4" value="c"> היא בולעת את כל האור</label><div class="muted small" id="e4"></div></div>
+  <div class="quiz-q"><p>5. מה קורה לאור במעבר מאוויר למים?</p><label><input type="radio" name="q5" value="a"> הוא נעלם</label><label><input type="radio" name="q5" value="b"> מהירותו משתנה, ולעיתים קרובות גם כיוונו</label><label><input type="radio" name="q5" value="c"> הוא הופך לקול</label><div class="muted small" id="e5"></div></div>
+  <div class="quiz-q"><p>6. מה נכון לגבי הספקטרום האלקטרומגנטי?</p><label><input type="radio" name="q6" value="a"> רק אור נראה הוא קרינה אלקטרומגנטית</label><label><input type="radio" name="q6" value="b"> גלי רדיו, אור נראה וקרני רנטגן הם חלק ממנו</label><label><input type="radio" name="q6" value="c"> כל סוגי הקרינה נראים לעין</label><div class="muted small" id="e6"></div></div>
+  <div class="quiz-q"><p>7. מה מספק את האנרגיה לבעירת נר השעווה?</p><label><input type="radio" name="q7" value="a"> תגובה כימית בין אדי השעווה לחמצן</label><label><input type="radio" name="q7" value="b"> אור הירח</label><label><input type="radio" name="q7" value="c"> המים שבפתיל</label><div class="muted small" id="e7"></div></div>
+  <div class="quiz-q"><p>8. מדוע השמים נראים כחולים ביום בהיר?</p><label><input type="radio" name="q8" value="a"> הים משתקף בהם</label><label><input type="radio" name="q8" value="b"> האטמוספרה מפזרת אור כחול יותר מאור אדום</label><label><input type="radio" name="q8" value="c"> השמש פולטת רק אור כחול</label><div class="muted small" id="e8"></div></div>
+  <button class="btn" type="button" onclick="gradeQuiz()">בדיקת התשובות</button>
+  <button class="btn secondary" type="reset" onclick="resetQuiz()">ניסיון נוסף</button>
+ </form>
+ <div id="quizResult" class="result-box" aria-live="polite"></div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div class="num">✦</div><div><h2>האור של החג – והאור שמסביבנו</h2><p class="sub">בחנוכה אנחנו מדליקים נרות, אבל האור מלווה אותנו בכל רגע: בטבע, בגוף, במדע ובטכנולוגיה.</p></div></div>
+ <p>האור מאפשר לנו לראות, לחקור את היקום, להעביר מידע ולפתח טכנולוגיות. כשמתבוננים בלהבת נר קטנה, אפשר לגלות עולם שלם של פיזיקה וכימיה.</p>
+ <div class="note">המסורת מספרת את סיפור נס פך השמן; המדע מסביר כיצד אור נוצר, נע ופוגש חומרים. אלה דרכים שונות להתבונן בעולם, ואין לבלבל ביניהן.</div>
+ <p style="text-align:center;color:var(--gold);font-size:1.25rem;font-weight:900">חג חנוכה שמח – ושיהיה לכם אור בעיניים וסקרנות בלב!</p>
+</section>
+
+<section class="section">
+ <h2>מקורות להעמקה</h2>
+ <ul class="source-list">
+  <li><a href="https://science.nasa.gov/ems/03_behaviors/" target="_blank" rel="noopener">NASA – Wave Behaviors</a> – התנהגות גלים אלקטרומגנטיים, החזרה, בליעה, העברה ושבירה.</li>
+  <li><a href="https://science.nasa.gov/ems/" target="_blank" rel="noopener">NASA – The Electromagnetic Spectrum</a> – הספקטרום האלקטרומגנטי.</li>
+  <li><a href="https://openstax.org/books/college-physics-2e/pages/25-introduction-to-geometric-optics" target="_blank" rel="noopener">OpenStax – Geometric Optics</a> – אופטיקה גאומטרית.</li>
+  <li><a href="https://openstax.org/books/college-physics-2e/pages/25-6-dispersion" target="_blank" rel="noopener">OpenStax – Dispersion</a> – נפיצה ופירוק האור.</li>
+  <li><a href="https://phet.colorado.edu/en/simulations/color-vision" target="_blank" rel="noopener">PhET – Color Vision</a> – הדמיה אינטראקטיבית של ראיית צבעים.</li>
+  <li><a href="https://phet.colorado.edu/en/simulations/bending-light" target="_blank" rel="noopener">PhET – Bending Light</a> – הדמיה אינטראקטיבית של שבירת אור.</li>
+  <li><a href="https://www.nli.org.il/en/discover/judaism/holidays/hanukkah" target="_blank" rel="noopener">הספרייה הלאומית – חנוכה</a> – רקע על החג ומסורותיו.</li>
+ </ul>
+ <p class="muted small">האיורים וההמחשות האינטראקטיביות בדף זה נוצרו כחלק מהפעילות. הקישורים החיצוניים מובילים למקורות ההעמקה.</p>
+</section>
+<footer class="footer">עריכה: <strong>מילכה ברקו גרש</strong><br>פעילות מדעית לחטיבת הביניים · חנוכה</footer>
+</main>
+<script>
+const stationIds=[...document.querySelectorAll('[data-station]')].map(x=>x.id);
+const visited=new Set();
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){visited.add(e.target.id);document.getElementById('progressText').textContent=`${visited.size} מתוך 8 תחנות`;document.getElementById('progressBar').style.width=(visited.size/8*100)+'%';}})},{threshold:.28});
+document.querySelectorAll('[data-station]').forEach(el=>observer.observe(el));
+
+const classification={
+ sun:['מקור אור','השמש פולטת אור בעצמה.'],moon:['מחזיר אור','הירח נראה בזכות אור השמש שמוחזר מפניו.'],
+ candle:['מקור אור','להבת הנר פולטת אור.'],mirror:['מחזיר אור','מראה מחזירה אור שפוגע בה; היא אינה מקור אור.'],
+ star:['מקור אור','כוכבים פולטים אור בעצמם.'],book:['מחזיר אור','הספר נראה כאשר אור מוחזר ממנו לעינינו.'],
+ led:['מקור אור','נורת LED דולקת פולטת אור.'],planet:['מחזיר אור','כוכבי לכת נראים בעיקר בזכות אור הכוכב שהם מחזירים.']
+};
+function classify(el,key){document.querySelectorAll('#classifyTiles .tile').forEach(x=>x.classList.remove('active'));el.classList.add('active');let a=classification[key];let f=document.getElementById('classifyFeedback');f.textContent=a[0]+' – '+a[1];f.className='feedback';}
+function material(k){let data={
+ mirror:'מראה: רוב האור הפוגע במשטח מוחזר באופן מסודר. מראה אמיתית גם בולעת ומעבירה כמות קטנה של אור.',
+ glass:'זכוכית שקופה: חלק מהאור מוחזר, חלק עובר דרך הזכוכית וחלק נבלע. במעבר עשויה להתרחש גם שבירה.',
+ black:'משטח שחור מט: הוא בולע חלק גדול מהאור הנראה שמגיע אליו ומחזיר מעט ממנו, בדרך כלל בפיזור.',
+ paper:'נייר לבן: הוא מחזיר חלק גדול מהאור הפוגע בו, אך בדרך כלל בפיזור לכיוונים רבים – לכן אינו יוצר דמות כמו מראה.'
+};document.getElementById('materialResult').textContent=data[k];}
+function colorAnswer(v){let f=document.getElementById('colorFeedback');if(v==='dark'){f.textContent='נכון! באור כחול בלבד כמעט שאין אור אדום שהחולצה יכולה להחזיר, ולכן היא תיראה כהה מאוד.';f.className='feedback';}else{f.textContent='לא בדיוק. חשבו איזה אור מגיע לחולצה: אם אין אור אדום בתאורה, אין לה כמעט אור אדום להחזיר.';f.className='feedback bad';}}
+function mixLight(){let r=+document.getElementById('red').value,g=+document.getElementById('green').value,b=+document.getElementById('blue').value;document.getElementById('redVal').value=r;document.getElementById('greenVal').value=g;document.getElementById('blueVal').value=b;let box=document.getElementById('colorResult');box.style.background=`rgb(${r},${g},${b})`;box.style.color=(r*.299+g*.587+b*.114)>150?'#111':'#fff';box.textContent=`RGB (${r}, ${g}, ${b})`;}
+function presetRGB(r,g,b){document.getElementById('red').value=r;document.getElementById('green').value=g;document.getElementById('blue').value=b;mixLight();}
+function updateRefraction(){let a=+angle.value;angleVal.value=a+'°';let rad=a*Math.PI/180;let x1=220-Math.sin(rad)*145,y1=126-Math.cos(rad)*145;let refr=Math.asin(Math.sin(rad)/1.33);let x2=220+Math.sin(refr)*145,y2=126+Math.cos(refr)*145;document.getElementById('incidentRay').setAttribute('d',`M${x1} ${y1}L220 126`);document.getElementById('refractedRay').setAttribute('d',`M220 126L${x2} ${y2}`);}
+function spectrum(k){let d={
+ radio:'גלי רדיו: משמשים לשידורי רדיו, טלוויזיה ותקשורת אלחוטית. אורכי הגל שלהם ארוכים יחסית.',
+ micro:'מיקרוגל: משמשים בתקשורת ובתנורי מיקרוגל. הם חלק מהספקטרום האלקטרומגנטי.',
+ infra:'אינפרה־אדום: נפלט בין היתר מגופים חמים. מצלמות תרמיות מזהות קרינה בתחום זה.',
+ visible:'אור נראה: התחום שאותו העין האנושית יכולה לזהות. הוא חלק קטן מהספקטרום.',
+ uv:'אולטרה־סגול: מגיע מהשמש. חשיפה רבה עלולה להזיק לעור ולעיניים.',
+ xray:'קרני רנטגן: בעלות אנרגיה גבוהה, ומשמשות בין היתר להדמיה רפואית. יש להשתמש בהן באופן מבוקר.',
+ gamma:'קרני גמא: קרינה בעלת תדירות גבוהה ואנרגיה גבוהה מאוד, הנוצרת בתהליכים גרעיניים ואסטרופיזיים ומשמשת גם ברפואה.'
+};document.getElementById('spectrumInfo').textContent=d[k];}
+function flameInfo(k){let d={
+ wax:'השעווה היא הדלק. החום ממיס אותה, היא עולה בפתיל ומתאדה באזור החם.',
+ wick:'הפתיל מוליך את השעווה הנוזלית כלפי מעלה באמצעות נימיות. הוא גם מסייע להחזיק את אזור הבעירה.',
+ flame:'הלהבה היא אזור של גזים חמים, אדים וחלקיקים זעירים שבהם מתרחשים תהליכי בעירה. התגובה משחררת חום ואור.',
+ oxygen:'החמצן שבאוויר הוא אחד המגיבים בתהליך הבעירה. בלי אספקת חמצן מספקת הלהבה כבה.'
+};document.getElementById('flameInfo').textContent=d[k];}
+const answers={q1:'b',q2:'a',q3:'c',q4:'a',q5:'b',q6:'b',q7:'a',q8:'b'};
+const explanations={
+ q1:'הירח אינו מקור אור; הוא מחזיר אור שמש.',q2:'אור שמוחזר מהספר צריך להגיע לעין כדי שנוכל לראות אותו.',
+ q3:'בזכוכית חלק מהאור מוחזר, חלק עובר וחלק נבלע.',q4:'עצם אדום מחזיר יותר אור בתחום האדום בתאורה לבנה.',
+ q5:'מהירות האור משתנה במעבר בין תווכים, ולעיתים קרובות משתנה גם הכיוון.',
+ q6:'גלי רדיו, אור נראה וקרני רנטגן הם כולם קרינה אלקטרומגנטית.',
+ q7:'בעירה היא תגובה כימית בין אדי השעווה לחמצן, המשחררת אנרגיה.',
+ q8:'מולקולות האוויר מפזרות אור כחול יותר מאור אדום.'
+};
+function gradeQuiz(){let score=0;for(let i=1;i<=8;i++){let q='q'+i,sel=document.querySelector(`input[name="${q}"]:checked`),e=document.getElementById('e'+i);if(sel&&sel.value===answers[q]){score++;e.textContent='✓ נכון. '+explanations[q];e.style.color='#83e0ad';}else{e.textContent='✗ '+explanations[q];e.style.color='#ffb0b0';}}
+let box=document.getElementById('quizResult');box.style.display='block';box.innerHTML=`<strong>קיבלתם ${score} מתוך 8 תשובות נכונות.</strong><br>${score===8?'מצוין! פיצחתם את סודות האור.':score>=6?'עבודה טובה! עברו על ההסברים וחזקו את הידע.':'כדאי לחזור לתחנות ולנסות שוב. כל טעות היא הזדמנות ללמוד.'}`;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function resetQuiz(){setTimeout(()=>{for(let i=1;i<=8;i++){let e=document.getElementById('e'+i);e.textContent='';}let b=document.getElementById('quizResult');b.style.display='none';},0);}
+updateRefraction();mixLight();
+</script>
+</body>
+</html>
