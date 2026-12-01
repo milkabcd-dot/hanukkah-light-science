@@ -12,8 +12,8 @@
  --shadow:0 18px 50px #0006;--radius:22px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 80% 0%,#19385b 0,transparent 38%),radial-gradient(ellipse at 10% 40%,#17254a 0,transparent 32%),var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{margin:0;overflow-x:hidden;max-width:100%;background:radial-gradient(ellipse at 80% 0%,#19385b 0,transparent 38%),radial-gradient(ellipse at 10% 40%,#17254a 0,transparent 32%),var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65}
 button,input{font:inherit}
 a{color:var(--cyan)}
 .topbar{position:sticky;top:0;z-index:20;background:#07111feF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -26,7 +26,7 @@ a{color:var(--cyan)}
 .navlinks{display:flex;gap:6px;overflow:auto;max-width:55%;scrollbar-width:thin}
 .navlinks a{font-size:.78rem;color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:20px;white-space:nowrap}
 .navlinks a:hover{background:#203955;color:white}
-main{max-width:1120px;margin:auto;padding:26px 20px 70px}
+main{max-width:1120px;margin:auto;padding:26px 20px 70px;overflow-x:clip}
 .hero{min-height:440px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:36px 0 50px}
 .eyebrow{color:var(--cyan);font-weight:800;letter-spacing:1px}
 h1{font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.04;margin:12px 0;color:white}
@@ -41,14 +41,14 @@ h1 span{color:var(--gold);text-shadow:0 0 32px #ffd36a66}
 .menorah svg{width:100%;height:100%;overflow:visible}
 .glow{filter:drop-shadow(0 0 10px #ffcf65) drop-shadow(0 0 24px #ff9e3d)}
 .hero-caption{position:absolute;bottom:18px;color:#cbd8e7;font-size:.9rem}
-.section{scroll-margin-top:82px;margin:24px 0 34px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#102139ee,#0b1929ee);box-shadow:var(--shadow)}
+.section{scroll-margin-top:82px;margin:24px 0 34px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#102139ee,#0b1929ee);box-shadow:var(--shadow);max-width:100%}
 .section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
 .num{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#1b3856;color:var(--gold);font-weight:900}
 h2{margin:0;font-size:clamp(1.45rem,3vw,2rem)}
 .sub{color:var(--muted);margin:4px 0 0}
 .time{margin-right:auto;white-space:nowrap;border:1px solid #45617d;border-radius:30px;padding:4px 10px;color:var(--cyan);font-size:.82rem}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:#142943;border:1px solid #2c4968;border-radius:18px;padding:18px}
+.card{background:#142943;border:1px solid #2c4968;border-radius:18px;padding:18px;min-width:0}
 .card h3{margin:0 0 8px;color:var(--gold);font-size:1.12rem}
 .note{border-right:4px solid var(--cyan);background:#102b3d;padding:12px 15px;border-radius:10px;color:#e1edf7;margin:14px 0}
 .question{background:#1b2e48;border:1px dashed #58718d;padding:14px 16px;border-radius:14px;margin:14px 0}
@@ -312,13 +312,19 @@ input[type=range]{accent-color:var(--gold);flex:1;min-width:130px}
 
  <div class="card" style="margin-top:16px">
   <h3>מעבדת אור: ערבבו צבעי אור</h3>
-  <p class="muted small">שנו את עוצמת האור האדום, הירוק והכחול. שלושת צבעי האור האלה משמשים במסכים ליצירת מגוון צבעים.</p>
+  <p class="muted small">שנו את עוצמת האור האדום, הירוק והכחול (מ־0 עד 255). שלושת צבעי האור האלה משמשים במסכים ליצירת מגוון צבעים.</p>
   <div class="grid">
    <div>
     <div class="slider-line"><label for="red">אדום</label><input id="red" type="range" min="0" max="255" value="255" oninput="mixLight()"><output id="redVal">255</output></div>
     <div class="slider-line"><label for="green">ירוק</label><input id="green" type="range" min="0" max="255" value="0" oninput="mixLight()"><output id="greenVal">0</output></div>
     <div class="slider-line"><label for="blue">כחול</label><input id="blue" type="range" min="0" max="255" value="0" oninput="mixLight()"><output id="blueVal">0</output></div>
-    <button class="choice" onclick="presetRGB(255,255,255)">אור לבן</button> <button class="choice" onclick="presetRGB(255,0,255)">מג׳נטה</button> <button class="choice" onclick="presetRGB(0,0,0)">כיבוי</button>
+    <div class="choice-row" style="margin-top:10px">
+     <button class="choice" type="button" onclick="presetRGB(255,255,255)">אור לבן</button>
+     <button class="choice" type="button" onclick="presetRGB(255,0,255)">מג׳נטה</button>
+     <button class="choice" type="button" onclick="presetRGB(0,255,255)">ציאן</button>
+     <button class="choice" type="button" onclick="presetRGB(255,255,0)">צהוב</button>
+     <button class="choice" type="button" onclick="presetRGB(0,0,0)">כיבוי</button>
+    </div>
    </div>
    <div id="colorResult" class="color-result" style="background:rgb(255,0,0)">האור המעורב</div>
   </div>
