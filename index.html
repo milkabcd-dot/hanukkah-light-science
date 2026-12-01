@@ -77,6 +77,16 @@ input[type=range]{accent-color:var(--gold);flex:1;min-width:130px}
 .newton-blur{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#f4f5f0 0 68%,#e2e4dc 100%);opacity:0;transition:opacity .25s;pointer-events:none}
 .newton-status{font-size:.9rem;color:var(--cyan);font-weight:700;text-align:center;min-height:24px}
 .color-result{height:95px;border-radius:14px;border:1px solid #ffffff55;margin-top:10px;display:grid;place-items:center;color:#111;font-weight:900;text-shadow:0 1px 2px #fff8}
+.rgb-missions{margin-top:16px;padding:16px;background:#0e2036;border:1px solid #325173;border-radius:16px}
+.rgb-missions h4{margin:0 0 8px;color:var(--cyan);font-size:1.05rem}
+.mission-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.mission-item{background:#142943;border:1px solid #38587a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mission-item.solved{border-color:var(--green);box-shadow:0 0 0 1px #83e0ad55}
+.mission-top{display:flex;align-items:center;gap:10px}
+.swatch{width:34px;height:34px;border-radius:10px;border:2px solid #ffffff66;flex-shrink:0}
+.mission-badge{font-size:.82rem;font-weight:800;color:var(--muted)}
+.mission-item.solved .mission-badge{color:var(--green)}
+.hint-box{display:none;margin-top:12px;padding:12px 14px;background:#102b3d;border:1px solid #3e698a;border-radius:12px;color:#e6f1fb;font-size:.92rem}
 .mini-spectrum{display:flex;height:24px;border-radius:20px;overflow:hidden;margin:12px 0}
 .mini-spectrum span{flex:1}
 .spectrum-buttons{display:flex;flex-wrap:wrap;gap:7px}
@@ -101,7 +111,7 @@ input[type=range]{accent-color:var(--gold);flex:1;min-width:130px}
 .small{font-size:.88rem}
 @media(max-width:760px){
  .hero{grid-template-columns:1fr;padding-top:20px}.hero-art{min-height:280px}
- .grid{grid-template-columns:1fr}.tile-grid{grid-template-columns:repeat(2,1fr)}
+ .grid,.mission-cards{grid-template-columns:1fr}.tile-grid{grid-template-columns:repeat(2,1fr)}
  .navlinks{display:none}.section{padding:19px}.time{font-size:.75rem}
  .topinner{padding:9px 13px}main{padding:15px 12px 45px}
 }
@@ -328,6 +338,46 @@ input[type=range]{accent-color:var(--gold);flex:1;min-width:130px}
    </div>
    <div id="colorResult" class="color-result" style="background:rgb(255,0,0)">האור המעורב</div>
   </div>
+
+  <div class="rgb-missions">
+   <h4>🎯 אתגר מעבדת האור: צרו את הגוונים המבוקשים!</h4>
+   <p class="muted small" style="margin:0">הזיזו את המחוונים למעלה כדי לערבב את עוצמות האדום, הירוק והכחול עד שתתקרבו לגוון היעד בכל משימה.</p>
+   <div class="mission-cards">
+    <div class="mission-item" id="missionGrape">
+     <div class="mission-top">
+      <div class="swatch" style="background:rgb(115,35,165)" title="גוון יעד: סגול ענבים"></div>
+      <div>
+       <strong>משימה 1: סגול ענבים</strong>
+       <div class="mission-badge" id="statusGrape">עדיין לא הותאם – נסו לשלב כחול ואדום</div>
+      </div>
+     </div>
+    </div>
+    <div class="mission-item" id="missionOlive">
+     <div class="mission-top">
+      <div class="swatch" style="background:rgb(115,130,35)" title="גוון יעד: ירוק זית"></div>
+      <div>
+       <strong>משימה 2: ירוק זית</strong>
+       <div class="mission-badge" id="statusOlive">עדיין לא הותאם – נסו לשלב ירוק ואדום</div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="controls">
+    <button class="btn secondary" type="button" id="toggleHintBtn" onclick="toggleRgbHint()">לא הצלחתם? גלו אילו ערכים צריך 💡</button>
+   </div>
+   <div id="rgbHintBox" class="hint-box" aria-live="polite">
+    <strong>הערכים לפתרון החידות (טווח קרוב מתקבל אוטומטית):</strong>
+    <ul style="margin:8px 0 10px;padding-right:20px">
+     <li><strong>סגול ענבים:</strong> אדום ≈ <code>115</code>, ירוק ≈ <code>35</code>, כחול ≈ <code>165</code> (כחול חזק, אדום בינוני ומעט ירוק).</li>
+     <li><strong>ירוק זית:</strong> אדום ≈ <code>115</code>, ירוק ≈ <code>130</code>, כחול ≈ <code>35</code> (ירוק ואדום בעוצמה בינונית דומה, ומעט כחול).</li>
+    </ul>
+    <div class="choice-row">
+     <button class="choice" type="button" onclick="presetRGB(115,35,165)">החל ערכי סגול ענבים</button>
+     <button class="choice" type="button" onclick="presetRGB(115,130,35)">החל ערכי ירוק זית</button>
+    </div>
+   </div>
+  </div>
+
   <div class="note">זהו ערבוב חיבורי של אור (RGB), ולא ערבוב של צבעי גואש. כששלושת צבעי האור חזקים יחד מתקבל אור לבן.</div>
  </div>
  <div class="question"><strong>עוד תופעה:</strong> מדוע השמים כחולים? מולקולות באטמוספרה מפזרות אור כחול יותר מאור אדום. בשקיעה, האור הישיר עובר דרך מסלול ארוך יותר באטמוספרה ולכן נותר אדמדם יותר.</div>
@@ -461,7 +511,37 @@ function material(k){let data={
  paper:'נייר לבן: הוא מחזיר חלק גדול מהאור הפוגע בו, אך בדרך כלל בפיזור לכיוונים רבים – לכן אינו יוצר דמות כמו מראה.'
 };document.getElementById('materialResult').textContent=data[k];}
 function colorAnswer(v){let f=document.getElementById('colorFeedback');if(v==='dark'){f.textContent='נכון! באור כחול בלבד כמעט שאין אור אדום שהחולצה יכולה להחזיר, ולכן היא תיראה כהה מאוד.';f.className='feedback';}else{f.textContent='לא בדיוק. חשבו איזה אור מגיע לחולצה: אם אין אור אדום בתאורה, אין לה כמעט אור אדום להחזיר.';f.className='feedback bad';}}
-function mixLight(){let r=+document.getElementById('red').value,g=+document.getElementById('green').value,b=+document.getElementById('blue').value;document.getElementById('redVal').value=r;document.getElementById('greenVal').value=g;document.getElementById('blueVal').value=b;let box=document.getElementById('colorResult');box.style.background=`rgb(${r},${g},${b})`;box.style.color=(r*.299+g*.587+b*.114)>150?'#111':'#fff';box.textContent=`RGB (${r}, ${g}, ${b})`;}
+let grapeSolved=false,oliveSolved=false;
+function checkRgbMissions(r,g,b){
+ const distGrape=Math.hypot(r-115,g-35,b-165);
+ const distOlive=Math.hypot(r-115,g-130,b-35);
+ const grapeCard=document.getElementById('missionGrape');
+ const oliveCard=document.getElementById('missionOlive');
+ const grapeStatus=document.getElementById('statusGrape');
+ const oliveStatus=document.getElementById('statusOlive');
+ if(distGrape<=34){
+  grapeSolved=true;
+  grapeCard.classList.add('solved');
+  grapeStatus.textContent='✓ כל הכבוד! הצלחתם ליצור סגול ענבים!';
+ }else if(!grapeSolved){
+  grapeStatus.textContent=distGrape<=70?'קרוב מאוד! דייקו עוד מעט את האדום והכחול':'עדיין לא הותאם – נסו לשלב כחול ואדום';
+ }
+ if(distOlive<=34){
+  oliveSolved=true;
+  oliveCard.classList.add('solved');
+  oliveStatus.textContent='✓ מצוין! הצלחתם ליצור ירוק זית!';
+ }else if(!oliveSolved){
+  oliveStatus.textContent=distOlive<=70?'קרוב מאוד! נסו לאזן בין הירוק לאדום':'עדיין לא הותאם – נסו לשלב ירוק ואדום';
+ }
+}
+function toggleRgbHint(){
+ const box=document.getElementById('rgbHintBox');
+ const btn=document.getElementById('toggleHintBtn');
+ const open=box.style.display==='block';
+ box.style.display=open?'none':'block';
+ btn.textContent=open?'לא הצלחתם? גלו אילו ערכים צריך 💡':'הסתר ערכים לפתרון ▴';
+}
+function mixLight(){let r=+document.getElementById('red').value,g=+document.getElementById('green').value,b=+document.getElementById('blue').value;document.getElementById('redVal').value=r;document.getElementById('greenVal').value=g;document.getElementById('blueVal').value=b;let box=document.getElementById('colorResult');box.style.background=`rgb(${r},${g},${b})`;box.style.color=(r*.299+g*.587+b*.114)>150?'#111':'#fff';box.textContent=`RGB (${r}, ${g}, ${b})`;checkRgbMissions(r,g,b);}
 function presetRGB(r,g,b){document.getElementById('red').value=r;document.getElementById('green').value=g;document.getElementById('blue').value=b;mixLight();}
 function updateRefraction(){let angEl=document.getElementById('angle'),valEl=document.getElementById('angleVal');let a=+angEl.value;valEl.value=a+'°';let rad=a*Math.PI/180;let x1=220-Math.sin(rad)*145,y1=126-Math.cos(rad)*145;let refr=Math.asin(Math.sin(rad)/1.33);let x2=220+Math.sin(refr)*145,y2=126+Math.cos(refr)*145;document.getElementById('incidentRay').setAttribute('d',`M${x1} ${y1}L220 126`);document.getElementById('refractedRay').setAttribute('d',`M220 126L${x2} ${y2}`);}
 function spectrum(k){let d={
